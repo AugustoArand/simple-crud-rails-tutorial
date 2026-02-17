@@ -1,0 +1,83 @@
+<% content_for :title, "Veículos" %>
+
+<div class="w-full">
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Veículos Cadastrados</h1>
+      <p class="text-gray-600 mt-1">Gerencie sua frota de veículos</p>
+    </div>
+    <%= link_to new_vehicle_path, class: "inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition-colors" do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      Novo Veículo
+    <% end %>
+  </div>
+
+  <div id="vehicles">
+    <% if @vehicles.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @vehicles.each do |vehicle| %>
+          <%= turbo_frame_tag dom_id(vehicle) do %>
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+              <div class="p-6">
+                <div class="flex items-start justify-between mb-4">
+                  <div class="flex-1">
+                    <h3 class="text-xl font-semibold text-gray-900"><%= vehicle.marca %> <%= vehicle.modelo %></h3>
+                    <p class="text-sm text-gray-500 mt-1">Ano <%= vehicle.ano %></p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    <%= vehicle.placa %>
+                  </span>
+                </div>
+
+                <div class="space-y-2 mb-4">
+                  <div class="flex items-center text-sm text-gray-600">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                    </svg>
+                    Cor: <span class="font-medium ml-1"><%= vehicle.cor %></span>
+                  </div>
+                  <div class="flex items-center text-sm text-gray-600">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Km: <span class="font-medium ml-1"><%= number_with_delimiter(vehicle.kilometragem) %></span>
+                  </div>
+                </div>
+
+                <div class="flex gap-2 pt-4 border-t border-gray-100">
+                  <%= link_to vehicle, class: "flex-1 text-center px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-md transition-colors" do %>
+                    Ver
+                  <% end %>
+                  <%= link_to edit_vehicle_path(vehicle), class: "flex-1 text-center px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-medium rounded-md transition-colors" do %>
+                    Editar
+                  <% end %>
+                  <%= button_to vehicle, method: :delete, class: "flex-1 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-medium rounded-md transition-colors", data: { turbo_confirm: "Tem certeza que deseja excluir este veículo?" } do %>
+                    Excluir
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-12 bg-white rounded-lg border border-gray-200">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">Nenhum veículo cadastrado</h3>
+        <p class="mt-1 text-sm text-gray-500">Comece adicionando seu primeiro veículo.</p>
+        <div class="mt-6">
+          <%= link_to new_vehicle_path, class: "inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition-colors" do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Novo Veículo
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
